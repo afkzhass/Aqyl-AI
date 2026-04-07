@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aqyl AI — Образовательная платформа РК</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --cream:#FDFDF5;--navy:#1A2B48;--brown:#8B6F4E;--warm:#C4A882;--sand:#E8D9C0;--yellow:#F5E6C8;--accent:#D4891A;--light-navy:#2D4A7A;--text-muted:#6B7A8D;--border:#E2D5C3;--success:#2E7D5E;--danger:#C0392B;
+}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--navy);min-height:100vh;overflow-x:hidden;}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;}
+.app{display:flex;flex-direction:column;min-height:100vh;}
+
+/* NAV */
+.nav{background:var(--navy);padding:0 2rem;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.nav-brand{display:flex;align-items:center;gap:10px;}
+.nav-logo{width:32px;height:32px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:14px;font-family:'Playfair Display',serif;}
+.nav-name{color:#fff;font-size:18px;font-family:'Playfair Display',serif;font-weight:500;letter-spacing:0.3px;}
+.nav-name span{color:var(--warm);font-size:12px;display:block;font-family:'Inter',sans-serif;font-weight:300;letter-spacing:1px;text-transform:uppercase;}
+.nav-tabs{display:flex;gap:4px;}
+.nav-tab{padding:6px 14px;border-radius:6px;border:none;background:transparent;color:rgba(255,255,255,0.6);font-size:13px;cursor:pointer;transition:all 0.2s;font-family:'Inter',sans-serif;}
+.nav-tab:hover{background:rgba(255,255,255,0.1);color:#fff;}
+.nav-tab.active{background:rgba(255,255,255,0.15);color:#fff;}
+.nav-user{display:flex;align-items:center;gap:10px;}
+.nav-avatar{width:32px;height:32px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:500;}
+.nav-role{color:rgba(255,255,255,0.5);font-size:11px;}
+.btn-logout{background:transparent;border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.7);padding:4px 10px;border-radius:6px;font-size:12px;cursor:pointer;transition:all 0.2s;}
+.btn-logout:hover{background:rgba(255,255,255,0.1);}
+
+/* PAGES */
+.page{display:none;animation:fadeIn 0.25s ease;}
+.page.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+/* HOME */
+.home-hero{background:linear-gradient(135deg,var(--navy) 0%,var(--light-navy) 100%);padding:4rem 2rem;text-align:center;position:relative;overflow:hidden;}
+.hero-pattern{position:absolute;inset:0;opacity:0.04;background-image:repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 50%);background-size:20px 20px;}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(212,137,26,0.2);border:1px solid rgba(212,137,26,0.4);color:var(--warm);padding:4px 12px;border-radius:20px;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:1px;margin-bottom:1.5rem;}
+.hero-title{color:#fff;font-size:clamp(28px,4vw,42px);font-weight:500;line-height:1.2;margin-bottom:1rem;}
+.hero-title span{color:var(--warm);}
+.hero-sub{color:rgba(255,255,255,0.6);font-size:15px;max-width:540px;margin:0 auto 2rem;line-height:1.7;font-weight:300;}
+.hero-stats{display:flex;justify-content:center;gap:3rem;margin-top:2rem;}
+.hero-stat-val{color:#fff;font-size:24px;font-family:'Playfair Display',serif;font-weight:500;}
+.hero-stat-label{color:rgba(255,255,255,0.5);font-size:11px;text-transform:uppercase;letter-spacing:1px;}
+.home-content{max-width:1100px;margin:0 auto;padding:2rem;}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;}
+.section-title{font-size:20px;font-weight:500;color:var(--navy);}
+.section-title::after{content:'';display:block;width:40px;height:2px;background:var(--accent);margin-top:4px;border-radius:1px;}
+.view-all{font-size:13px;color:var(--accent);cursor:pointer;border:none;background:none;font-family:'Inter',sans-serif;}
+.grade-bar{display:flex;gap:8px;margin-bottom:2rem;flex-wrap:wrap;}
+.grade-chip{padding:5px 12px;border-radius:20px;border:1px solid var(--border);background:#fff;font-size:12px;cursor:pointer;transition:all 0.2s;color:var(--navy);}
+.grade-chip:hover,.grade-chip.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+.courses-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-bottom:2.5rem;}
+.course-card{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:all 0.2s;}
+.course-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,43,72,0.1);}
+.course-thumb{height:120px;display:flex;align-items:center;justify-content:center;font-size:36px;position:relative;}
+.course-thumb-math{background:linear-gradient(135deg,#E8F0FE,#C5D8F7);}
+.course-thumb-phys{background:linear-gradient(135deg,#E8F5E9,#C5E4C8);}
+.course-thumb-hist{background:linear-gradient(135deg,#FFF3E0,#FFCC80);}
+.course-thumb-kaz{background:linear-gradient(135deg,#FCE4EC,#F8BBD0);}
+.course-thumb-bio{background:linear-gradient(135deg,#E0F2F1,#B2DFDB);}
+.course-thumb-chem{background:linear-gradient(135deg,#EDE7F6,#D1C4E9);}
+.course-badge{position:absolute;top:8px;right:8px;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:500;}
+.badge-open{background:#E8F5E9;color:#2E7D5E;}
+.badge-locked{background:#FFF3E0;color:#E65100;}
+.badge-new{background:#E3F2FD;color:#1565C0;}
+.course-body{padding:12px 14px;}
+.course-subject{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+.course-name{font-size:14px;font-weight:500;color:var(--navy);margin-bottom:8px;font-family:'Playfair Display',serif;}
+.course-meta{display:flex;align-items:center;justify-content:space-between;}
+.course-grade{font-size:11px;color:var(--text-muted);}
+.progress-bar{height:3px;background:#E8D9C0;border-radius:2px;margin-top:8px;overflow:hidden;}
+.progress-fill{height:100%;background:var(--accent);border-radius:2px;transition:width 0.5s;}
+
+/* AI CHAT */
+.ai-panel{position:fixed;right:0;top:60px;bottom:0;width:340px;background:#fff;border-left:1px solid var(--border);display:flex;flex-direction:column;z-index:50;transform:translateX(100%);transition:transform 0.3s ease;}
+.ai-panel.open{transform:translateX(0);}
+.ai-header{background:var(--navy);padding:14px 16px;display:flex;align-items:center;gap:10px;}
+.ai-avatar{width:36px;height:36px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;}
+.ai-info{flex:1;}
+.ai-name{color:#fff;font-size:14px;font-weight:500;}
+.ai-status{color:rgba(255,255,255,0.5);font-size:11px;display:flex;align-items:center;gap:4px;}
+.ai-dot{width:6px;height:6px;background:#4CAF50;border-radius:50%;display:inline-block;}
+.ai-close{background:none;border:none;color:rgba(255,255,255,0.6);cursor:pointer;font-size:18px;}
+.ai-messages{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;}
+.msg{max-width:85%;padding:9px 12px;border-radius:10px;font-size:13px;line-height:1.6;}
+.msg-ai{background:var(--yellow);color:var(--navy);align-self:flex-start;border-bottom-left-radius:3px;}
+.msg-user{background:var(--navy);color:#fff;align-self:flex-end;border-bottom-right-radius:3px;}
+.msg-typing{display:flex;gap:4px;align-items:center;padding:12px;}
+.typing-dot{width:6px;height:6px;background:var(--warm);border-radius:50%;animation:bounce 1.2s infinite;}
+.typing-dot:nth-child(2){animation-delay:0.2s;}
+.typing-dot:nth-child(3){animation-delay:0.4s;}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);}30%{transform:translateY(-6px);}}
+.ai-input-area{padding:12px;border-top:1px solid var(--border);}
+.ai-input-row{display:flex;gap:8px;align-items:flex-end;}
+.ai-textarea{flex:1;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:13px;resize:none;min-height:38px;max-height:100px;font-family:'Inter',sans-serif;color:var(--navy);background:var(--cream);outline:none;}
+.ai-textarea:focus{border-color:var(--accent);}
+.ai-send{width:36px;height:36px;background:var(--navy);border:none;border-radius:8px;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.ai-send:hover{background:var(--accent);}
+.ai-toggle{position:fixed;right:16px;bottom:24px;width:52px;height:52px;background:var(--navy);border:none;border-radius:50%;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 4px 16px rgba(26,43,72,0.3);z-index:60;transition:all 0.2s;}
+.ai-toggle:hover{background:var(--accent);}
+.ai-notif{position:absolute;top:-3px;right:-3px;width:14px;height:14px;background:var(--accent);border-radius:50%;border:2px solid var(--cream);font-size:8px;display:flex;align-items:center;justify-content:center;color:#fff;}
+.ai-suggestions{display:flex;flex-direction:column;gap:5px;margin-bottom:8px;}
+.ai-suggest-btn{background:var(--cream);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:11px;text-align:left;cursor:pointer;color:var(--navy);font-family:'Inter',sans-serif;transition:all 0.15s;}
+.ai-suggest-btn:hover{background:var(--yellow);border-color:var(--warm);}
+
+/* LESSON */
+.lesson-layout{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 60px);}
+.lesson-sidebar{background:var(--navy);padding:1.5rem 0;overflow-y:auto;}
+.sidebar-title{color:rgba(255,255,255,0.4);font-size:10px;text-transform:uppercase;letter-spacing:1.5px;padding:0 1.25rem;margin-bottom:10px;}
+.sidebar-item{padding:10px 1.25rem;display:flex;align-items:center;gap:10px;cursor:pointer;transition:all 0.15s;color:rgba(255,255,255,0.6);font-size:13px;}
+.sidebar-item:hover{background:rgba(255,255,255,0.07);color:#fff;}
+.sidebar-item.active{background:rgba(212,137,26,0.2);color:#fff;border-left:3px solid var(--accent);}
+.sidebar-num{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;}
+.sidebar-item.done .sidebar-num{background:var(--success);}
+.sidebar-item.active .sidebar-num{background:var(--accent);}
+.sidebar-checkmark{margin-left:auto;font-size:12px;color:var(--success);}
+.lesson-main{padding:2rem;overflow-y:auto;max-height:calc(100vh - 60px);}
+.lesson-breadcrumb{font-size:12px;color:var(--text-muted);margin-bottom:1.5rem;}
+.lesson-breadcrumb span{color:var(--navy);}
+.lesson-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:2rem;gap:1rem;}
+.lesson-header h1{font-size:28px;color:var(--navy);font-weight:500;margin-bottom:0.5rem;}
+.lesson-meta-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+.lesson-meta-pill{background:var(--sand);color:var(--brown);padding:3px 10px;border-radius:12px;font-size:11px;font-weight:500;}
+.btn-ai-ask{background:var(--navy);color:#fff;border:none;padding:8px 16px;border-radius:8px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap;}
+.btn-ai-ask:hover{background:var(--accent);}
+.lesson-block{margin-bottom:2rem;}
+.block-label{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.block-label::after{content:'';flex:1;height:1px;background:var(--border);}
+.text-content{background:#fff;border:1px solid var(--border);border-radius:10px;padding:1.5rem;line-height:1.8;font-size:14px;color:var(--navy);}
+.text-content p{margin-bottom:0.8rem;}
+.text-content strong{color:var(--accent);}
+.text-content .highlight-box{background:var(--yellow);border-left:3px solid var(--accent);padding:12px 14px;border-radius:4px;margin:12px 0;font-size:13px;}
+.media-slots{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.media-slot{border:2px dashed var(--border);border-radius:10px;padding:2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--cream);min-height:200px;text-align:center;}
+.slot-icon{font-size:36px;opacity:0.4;}
+.slot-label{font-size:13px;color:var(--text-muted);font-weight:500;}
+.slot-sub{font-size:11px;color:var(--border);max-width:180px;}
+.slot-btn{background:var(--navy);color:#fff;border:none;padding:6px 14px;border-radius:6px;font-size:12px;cursor:pointer;margin-top:4px;}
+.slot-btn:hover{background:var(--accent);}
+.lesson-nav{display:flex;justify-content:space-between;align-items:center;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);}
+.btn-lesson-nav{padding:10px 20px;border-radius:8px;font-size:13px;cursor:pointer;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:6px;border:none;}
+.btn-prev{background:#fff;border:1px solid var(--border);color:var(--navy);}
+.btn-next{background:var(--navy);color:#fff;}
+.btn-next:hover{background:var(--accent);}
+
+/* ADMIN */
+.admin-layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 60px);}
+.admin-sidebar{background:#fff;border-right:1px solid var(--border);padding:1.25rem 0;}
+.admin-menu-section{margin-bottom:1.5rem;}
+.admin-menu-label{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1.5px;padding:0 1.25rem;margin-bottom:6px;}
+.admin-menu-item{display:flex;align-items:center;gap:10px;padding:9px 1.25rem;font-size:13px;color:var(--navy);cursor:pointer;transition:all 0.15s;}
+.admin-menu-item:hover{background:var(--cream);}
+.admin-menu-item.active{background:var(--yellow);color:var(--accent);font-weight:500;}
+.menu-icon{width:18px;text-align:center;font-size:15px;}
+.menu-badge{margin-left:auto;background:var(--accent);color:#fff;border-radius:10px;padding:1px 7px;font-size:10px;}
+.admin-main{padding:2rem;overflow-y:auto;max-height:calc(100vh - 60px);}
+.admin-page-title{font-size:24px;font-weight:500;color:var(--navy);margin-bottom:0.25rem;}
+.admin-page-sub{color:var(--text-muted);font-size:13px;margin-bottom:2rem;}
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:2rem;}
+.stat-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem;}
+.stat-icon{font-size:20px;margin-bottom:6px;}
+.stat-val{font-size:22px;font-family:'Playfair Display',serif;color:var(--navy);font-weight:500;}
+.stat-label{font-size:11px;color:var(--text-muted);margin-top:2px;}
+.stat-change{font-size:10px;color:var(--success);margin-top:4px;}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem;}
+.admin-card{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.admin-card-header{padding:1rem 1.25rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.admin-card-title{font-size:14px;font-weight:500;color:var(--navy);}
+.btn-sm{padding:5px 12px;border-radius:6px;font-size:12px;cursor:pointer;font-family:'Inter',sans-serif;border:none;}
+.btn-primary{background:var(--navy);color:#fff;}
+.btn-primary:hover{background:var(--accent);}
+.btn-outline{background:#fff;border:1px solid var(--border) !important;color:var(--navy);}
+.btn-outline:hover{border-color:var(--navy) !important;}
+.btn-danger{background:#FEE2E2;color:var(--danger);}
+.user-table{width:100%;border-collapse:collapse;}
+.user-table th{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;padding:8px 1.25rem;text-align:left;border-bottom:1px solid var(--border);}
+.user-table td{padding:10px 1.25rem;font-size:13px;border-bottom:1px solid rgba(226,213,195,0.4);vertical-align:middle;}
+.user-role-badge{padding:2px 8px;border-radius:10px;font-size:10px;font-weight:500;}
+.role-admin{background:#EDE7F6;color:#6A1B9A;}
+.role-teacher{background:#E3F2FD;color:#1565C0;}
+.role-student{background:#E8F5E9;color:#2E7D5E;}
+.user-actions{display:flex;gap:5px;}
+.checklist-section{margin-bottom:1rem;}
+.checklist-item{display:flex;align-items:center;gap:10px;padding:8px 1.25rem;font-size:13px;color:var(--navy);}
+.checklist-item:hover{background:var(--cream);}
+.check-box{width:18px;height:18px;border-radius:4px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;cursor:pointer;}
+.check-box.checked{background:var(--success);border-color:var(--success);color:#fff;}
+.checklist-label{flex:1;}
+.checklist-status{font-size:10px;padding:2px 7px;border-radius:8px;}
+.status-yes{background:#E8F5E9;color:var(--success);}
+.status-no{background:#FEE2E2;color:var(--danger);}
+.progress-overview{display:flex;align-items:center;gap:12px;padding:1rem 1.25rem;background:var(--cream);border-radius:8px;margin:1rem;}
+.prog-bar-wrap{flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden;}
+.prog-bar-fill{height:100%;background:var(--success);border-radius:4px;}
+.access-table{width:100%;border-collapse:collapse;}
+.access-table th{font-size:11px;color:var(--text-muted);text-transform:uppercase;padding:8px 1.25rem;text-align:left;border-bottom:1px solid var(--border);}
+.access-table td{padding:9px 1.25rem;font-size:13px;border-bottom:1px solid rgba(226,213,195,0.4);}
+.toggle-switch{width:36px;height:20px;background:var(--border);border-radius:10px;cursor:pointer;position:relative;transition:background 0.2s;}
+.toggle-switch.on{background:var(--success);}
+.toggle-switch::after{content:'';position:absolute;width:14px;height:14px;background:#fff;border-radius:50%;top:3px;left:3px;transition:left 0.2s;}
+.toggle-switch.on::after{left:19px;}
+.upload-zone{border:2px dashed var(--border);border-radius:10px;padding:2rem;text-align:center;cursor:pointer;transition:all 0.2s;margin:1rem;}
+.upload-zone:hover{border-color:var(--accent);background:var(--yellow);}
+.upload-icon{font-size:32px;margin-bottom:0.5rem;}
+.upload-text{font-size:13px;color:var(--text-muted);}
+.upload-types{font-size:11px;color:var(--border);margin-top:4px;}
+.schema-box{background:var(--navy);color:#E2D5C3;font-family:'Courier New',monospace;font-size:11px;padding:1.25rem;border-radius:10px;overflow-x:auto;line-height:1.7;}
+.schema-key{color:#F5A623;}
+.schema-type{color:#7EC8A4;}
+.schema-comment{color:rgba(226,213,195,0.4);}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(26,43,72,0.5);z-index:200;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{background:#fff;border-radius:14px;padding:1.5rem;width:420px;max-width:90vw;}
+.modal-title{font-size:18px;font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:1rem;}
+.form-group{margin-bottom:1rem;}
+.form-label{display:block;font-size:12px;color:var(--text-muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.5px;}
+.form-input{width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px;font-family:'Inter',sans-serif;color:var(--navy);background:var(--cream);outline:none;}
+.form-input:focus{border-color:var(--accent);}
+.form-select{width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px;font-family:'Inter',sans-serif;color:var(--navy);background:var(--cream);outline:none;}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:1.5rem;}
+.btn-cancel{background:#fff;border:1px solid var(--border);color:var(--navy);padding:8px 16px;border-radius:8px;font-size:13px;cursor:pointer;}
+.btn-confirm{background:var(--navy);border:none;color:#fff;padding:8px 16px;border-radius:8px;font-size:13px;cursor:pointer;}
+.btn-confirm:hover{background:var(--accent);}
+.admin-tab-content{display:none;}
+.admin-tab-content.active{display:block;}
+.notification{position:fixed;top:70px;right:16px;background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;z-index:300;transform:translateX(120%);transition:transform 0.3s;display:flex;align-items:center;gap:8px;}
+.notification.show{transform:translateX(0);}
+.notif-icon{color:var(--accent);}
+
+@media(max-width:768px){
+  .nav-tabs{display:none;}
+  .lesson-layout{grid-template-columns:1fr;}
+  .lesson-sidebar{display:none;}
+  .admin-layout{grid-template-columns:1fr;}
+  .admin-sidebar{display:none;}
+  .admin-stats{grid-template-columns:repeat(2,1fr);}
+  .admin-grid{grid-template-columns:1fr;}
+  .media-slots{grid-template-columns:1fr;}
+  .hero-stats{gap:1.5rem;}
+  .mobile-nav{display:flex !important;}
+}
+.mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--navy);padding:0.5rem;gap:4px;z-index:100;}
+.mobile-nav-btn{flex:1;padding:8px 4px;border:none;background:transparent;color:rgba(255,255,255,0.6);font-size:11px;cursor:pointer;border-radius:6px;font-family:'Inter',sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;}
+.mobile-nav-btn.active{color:#fff;background:rgba(255,255,255,0.1);}
+.mobile-nav-btn span{font-size:18px;}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <nav class="nav">
+    <div class="nav-brand">
+      <div class="nav-logo">A</div>
+      <div class="nav-name">Aqyl AI<span>Образовательная платформа РК</span></div>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showPage('home')">Главная</button>
+      <button class="nav-tab" onclick="showPage('lesson')">Урок</button>
+      <button class="nav-tab" onclick="showPage('admin')">Администратор</button>
+    </div>
+    <div class="nav-user">
+      <div>
+        <div style="color:#fff;font-size:12px;font-weight:500;">Асель Нурланова</div>
+        <div class="nav-role">Администратор</div>
+      </div>
+      <div class="nav-avatar">АН</div>
+      <button class="btn-logout">Выйти</button>
+    </div>
+  </nav>
+
+  <div class="notification" id="notif"><span class="notif-icon">✓</span><span id="notif-text"></span></div>
+
+  <!-- HOME PAGE -->
+  <div class="page active" id="page-home">
+    <div class="home-hero">
+      <div class="hero-pattern"></div>
+      <div style="position:relative;">
+        <div class="hero-badge">✦ ГОСО РК · Приказ №70</div>
+        <h1 class="hero-title">Умное образование<br>для школ <span>Казахстана</span></h1>
+        <p class="hero-sub">AI-тьютор знает стандарты РК. Структурированный контент с 1 по 11 класс, 3D-модели и интерактивные уроки.</p>
+        <div class="hero-stats">
+          <div><div class="hero-stat-val">11</div><div class="hero-stat-label">Классов</div></div>
+          <div><div class="hero-stat-val">24</div><div class="hero-stat-label">Предмета</div></div>
+          <div><div class="hero-stat-val">380+</div><div class="hero-stat-label">Уроков</div></div>
+          <div><div class="hero-stat-val">98%</div><div class="hero-stat-label">Соответствие ГОСО</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-content">
+      <div class="section-header">
+        <div class="section-title">Выбор класса</div>
+      </div>
+      <div class="grade-bar">
+        <button class="grade-chip active" onclick="filterGrade(this)">Все классы</button>
+        <button class="grade-chip" onclick="filterGrade(this)">1 класс</button>
+        <button class="grade-chip" onclick="filterGrade(this)">2 класс</button>
+        <button class="grade-chip" onclick="filterGrade(this)">3 класс</button>
+        <button class="grade-chip" onclick="filterGrade(this)">4 класс</button>
+        <button class="grade-chip" onclick="filterGrade(this)">5 класс</button>
+        <button class="grade-chip" onclick="filterGrade(this)">6 класс</button>
+        <button class="grade-chip" onclick="filterGrade(this)">7 класс</button>
+        <button class="grade-chip" onclick="filterGrade(this)">8 класс</button>
+        <button class="grade-chip" onclick="filterGrade(this)">9 класс</button>
+        <button class="grade-chip" onclick="filterGrade(this)">10 класс</button>
+        <button class="grade-chip" onclick="filterGrade(this)">11 класс</button>
+      </div>
+
+      <div class="section-header">
+        <div class="section-title">Мои курсы</div>
+        <button class="view-all">Смотреть все →</button>
+      </div>
+      <div class="courses-grid">
+        <div class="course-card" onclick="showPage('lesson')">
+          <div class="course-thumb course-thumb-math"><span>∑</span><span class="course-badge badge-open">Открыт</span></div>
+          <div class="course-body">
+            <div class="course-subject">Математика</div>
+            <div class="course-name">Алгебра и начала анализа</div>
+            <div class="course-meta"><span class="course-grade">11 класс · 24 урока</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:65%"></div></div>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-thumb course-thumb-phys"><span>⚛</span><span class="course-badge badge-open">Открыт</span></div>
+          <div class="course-body">
+            <div class="course-subject">Физика</div>
+            <div class="course-name">Квантовая физика и ядерные реакции</div>
+            <div class="course-meta"><span class="course-grade">11 класс · 18 уроков</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:32%"></div></div>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-thumb course-thumb-hist"><span>🏛</span><span class="course-badge badge-open">Открыт</span></div>
+          <div class="course-body">
+            <div class="course-subject">История Казахстана</div>
+            <div class="course-name">Казахстан в XX веке</div>
+            <div class="course-meta"><span class="course-grade">11 класс · 30 уроков</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-thumb course-thumb-kaz"><span>Қ</span><span class="course-badge badge-new">Новый</span></div>
+          <div class="course-body">
+            <div class="course-subject">Қазақ тілі</div>
+            <div class="course-name">Синтаксис және пунктуация</div>
+            <div class="course-meta"><span class="course-grade">11 класс · 22 урока</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+          </div>
+        </div>
+        <div class="course-card" style="opacity:0.6;">
+          <div class="course-thumb course-thumb-bio"><span>🧬</span><span class="course-badge badge-locked">Закрыт</span></div>
+          <div class="course-body">
+            <div class="course-subject">Биология</div>
+            <div class="course-name">Генетика и эволюция</div>
+            <div class="course-meta"><span class="course-grade">11 класс · 16 уроков</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-thumb course-thumb-chem"><span>⚗</span><span class="course-badge badge-open">Открыт</span></div>
+          <div class="course-body">
+            <div class="course-subject">Химия</div>
+            <div class="course-name">Органическая химия</div>
+            <div class="course-meta"><span class="course-grade">11 класс · 20 уроков</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:10%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LESSON PAGE -->
+  <div class="page" id="page-lesson">
+    <div class="lesson-layout">
+      <aside class="lesson-sidebar">
+        <div style="padding:0 1.25rem 1rem;border-bottom:1px solid rgba(255,255,255,0.1);margin-bottom:1rem;">
+          <div style="color:#fff;font-size:13px;font-weight:500;margin-bottom:2px;font-family:'Playfair Display',serif;">Алгебра и начала анализа</div>
+          <div style="color:rgba(255,255,255,0.4);font-size:11px;">11 класс · 16 из 24 уроков</div>
+          <div style="margin-top:8px;height:3px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;">
+            <div style="width:65%;height:100%;background:var(--accent);border-radius:2px;"></div>
+          </div>
+        </div>
+        <div class="sidebar-title">Раздел 3. Производная</div>
+        <div class="sidebar-item done"><div class="sidebar-num">1</div>Понятие предела функции<span class="sidebar-checkmark">✓</span></div>
+        <div class="sidebar-item done"><div class="sidebar-num">2</div>Непрерывность функции<span class="sidebar-checkmark">✓</span></div>
+        <div class="sidebar-item active"><div class="sidebar-num">3</div>Понятие производной</div>
+        <div class="sidebar-item"><div class="sidebar-num">4</div>Правила дифференцирования</div>
+        <div class="sidebar-item"><div class="sidebar-num">5</div>Производная сложной функции</div>
+        <div class="sidebar-item"><div class="sidebar-num">6</div>Применение производной</div>
+        <div class="sidebar-title" style="margin-top:1rem;">Раздел 4. Интеграл</div>
+        <div class="sidebar-item"><div class="sidebar-num">7</div>Первообразная функция</div>
+        <div class="sidebar-item"><div class="sidebar-num">8</div>Определённый интеграл</div>
+      </aside>
+
+      <main class="lesson-main">
+        <div class="lesson-breadcrumb">Главная › Математика › Алгебра › <span>Понятие производной</span></div>
+        <div class="lesson-top">
+          <div class="lesson-header">
+            <h1>Понятие производной функции</h1>
+            <div class="lesson-meta-row">
+              <span class="lesson-meta-pill">11 класс</span>
+              <span class="lesson-meta-pill">Урок 3 из 6</span>
+              <span class="lesson-meta-pill" style="background:#E8F5E9;color:var(--success);">ГОСО РК §4.1.2</span>
+            </div>
+          </div>
+          <button class="btn-ai-ask" onclick="openAI('Объясни производную простыми словами')">✦ Спросить AI-тьютора</button>
+        </div>
+
+        <div class="lesson-block">
+          <div class="block-label">Теоретический материал</div>
+          <div class="text-content">
+            <p><strong>Производная функции</strong> — одно из фундаментальных понятий математического анализа, характеризующее скорость изменения функции.</p>
+            <p>Пусть функция y = f(x) определена в некоторой окрестности точки x₀. Дадим аргументу x₀ приращение Δx. Тогда функция получит приращение Δy = f(x₀ + Δx) − f(x₀).</p>
+            <div class="highlight-box">
+              <strong>Определение (ГОСО РК §4.1.2):</strong> Производной функции f(x) в точке x₀ называется предел отношения приращения функции к приращению аргумента при Δx → 0:<br><br>
+              <em>f'(x₀) = lim(Δx→0) [Δy / Δx]</em>
+            </div>
+            <p>Производная имеет ясный геометрический смысл: она равна тангенсу угла наклона касательной к графику функции в данной точке.</p>
+          </div>
+        </div>
+
+        <div class="lesson-block">
+          <div class="block-label">Медиаматериалы</div>
+          <div class="media-slots">
+            <div class="media-slot">
+              <div class="slot-icon">🖼</div>
+              <div class="slot-label">Изображение</div>
+              <div class="slot-sub">График функции и касательной к ней в точке</div>
+              <button class="slot-btn" onclick="notify('Загрузка изображений — только для администратора')">Загрузить изображение</button>
+            </div>
+            <div class="media-slot">
+              <div class="slot-icon">🧊</div>
+              <div class="slot-label">3D-модель / Визуализация</div>
+              <div class="slot-sub">Three.js или iFrame для интерактивной 3D-модели</div>
+              <button class="slot-btn" onclick="notify('Слот Three.js / model-viewer — только для администратора')">Подключить 3D-модель</button>
+            </div>
+          </div>
+          <div style="background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-top:10px;font-size:12px;color:var(--text-muted);">
+            <strong style="color:var(--navy);">Three.js интеграция:</strong> Поддерживаются форматы .glb/.gltf через model-viewer или кастомную Three.js сцену. Загрузка доступна только администратору.
+          </div>
+        </div>
+
+        <div class="lesson-nav">
+          <button class="btn-lesson-nav btn-prev" onclick="notify('Предыдущий урок: Непрерывность функции')">← Предыдущий</button>
+          <div style="font-size:12px;color:var(--text-muted);">Урок 3 / 6</div>
+          <button class="btn-lesson-nav btn-next" onclick="notify('Следующий урок разблокирован!')">Следующий →</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ADMIN PAGE -->
+  <div class="page" id="page-admin">
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <div class="admin-menu-section">
+          <div class="admin-menu-label">Обзор</div>
+          <div class="admin-menu-item active" onclick="switchAdminTab('dashboard',this)"><span class="menu-icon">📊</span>Дашборд</div>
+          <div class="admin-menu-item" onclick="switchAdminTab('users',this)"><span class="menu-icon">👥</span>Пользователи<span class="menu-badge">12</span></div>
+        </div>
+        <div class="admin-menu-section">
+          <div class="admin-menu-label">Контент</div>
+          <div class="admin-menu-item" onclick="switchAdminTab('courses',this)"><span class="menu-icon">📚</span>Курсы и доступ</div>
+          <div class="admin-menu-item" onclick="switchAdminTab('upload',this)"><span class="menu-icon">⬆</span>Загрузка контента</div>
+        </div>
+        <div class="admin-menu-section">
+          <div class="admin-menu-label">Соответствие</div>
+          <div class="admin-menu-item" onclick="switchAdminTab('goso',this)"><span class="menu-icon">✅</span>Приказ №70 / ГОСО</div>
+          <div class="admin-menu-item" onclick="switchAdminTab('schema',this)"><span class="menu-icon">🗄</span>Схема БД</div>
+        </div>
+        <div class="admin-menu-section">
+          <div class="admin-menu-label">Система</div>
+          <div class="admin-menu-item" onclick="switchAdminTab('ai',this)"><span class="menu-icon">✦</span>AI-настройки</div>
+        </div>
+      </aside>
+
+      <main class="admin-main">
+
+        <!-- DASHBOARD -->
+        <div class="admin-tab-content active" id="tab-dashboard">
+          <div class="admin-page-title">Дашборд администратора</div>
+          <div class="admin-page-sub">Общий обзор платформы Aqyl AI</div>
+          <div class="admin-stats">
+            <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-val">124</div><div class="stat-label">Учеников</div><div class="stat-change">+8 за месяц</div></div>
+            <div class="stat-card"><div class="stat-icon">👩‍🏫</div><div class="stat-val">14</div><div class="stat-label">Учителей</div></div>
+            <div class="stat-card"><div class="stat-icon">📚</div><div class="stat-val">48</div><div class="stat-label">Активных курсов</div></div>
+            <div class="stat-card"><div class="stat-icon">✓</div><div class="stat-val">73%</div><div class="stat-label">Соответствие №70</div><div class="stat-change" style="color:var(--accent);">Требует внимания</div></div>
+          </div>
+          <div class="admin-grid">
+            <div class="admin-card">
+              <div class="admin-card-header"><span class="admin-card-title">Активность по классам</span></div>
+              <div style="padding:1rem 1.25rem;" id="grade-activity"></div>
+            </div>
+            <div class="admin-card">
+              <div class="admin-card-header"><span class="admin-card-title">Последние действия</span></div>
+              <div id="activity-log" style="padding:0.5rem 0;max-height:220px;overflow-y:auto;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- USERS -->
+        <div class="admin-tab-content" id="tab-users">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;">
+            <div><div class="admin-page-title">Пользователи</div><div class="admin-page-sub">Управление учётными записями</div></div>
+            <button class="btn-sm btn-primary" onclick="openAddUser()">+ Добавить пользователя</button>
+          </div>
+          <div class="admin-card">
+            <table class="user-table">
+              <thead><tr><th>Имя</th><th>Email</th><th>Роль</th><th>Класс</th><th>Статус</th><th>Действия</th></tr></thead>
+              <tbody id="user-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- COURSES -->
+        <div class="admin-tab-content" id="tab-courses">
+          <div class="admin-page-title">Курсы и доступ</div>
+          <div class="admin-page-sub">Управление доступом учеников к курсам</div>
+          <div class="admin-card" style="margin-top:1rem;">
+            <div class="admin-card-header">
+              <span class="admin-card-title">Управление доступом</span>
+              <select class="form-select" style="width:180px;padding:4px 8px;font-size:12px;">
+                <option>Все классы</option><option>10 класс</option><option>11 класс</option>
+              </select>
+            </div>
+            <table class="access-table">
+              <thead><tr><th>Курс</th><th>Предмет</th><th>Класс</th><th>Уроков</th><th>Доступ</th></tr></thead>
+              <tbody id="access-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- UPLOAD -->
+        <div class="admin-tab-content" id="tab-upload">
+          <div class="admin-page-title">Загрузка контента</div>
+          <div class="admin-page-sub">Только администратор может загружать учебные материалы</div>
+          <div class="admin-grid" style="margin-top:1rem;">
+            <div class="admin-card">
+              <div class="admin-card-header"><span class="admin-card-title">Текст и изображения</span></div>
+              <div class="upload-zone" onclick="notify('Загрузка контента')"><div class="upload-icon">📄</div><div class="upload-text">Перетащите файлы сюда или нажмите</div><div class="upload-types">.PDF, .DOCX, .TXT, .PNG, .JPG</div></div>
+            </div>
+            <div class="admin-card">
+              <div class="admin-card-header"><span class="admin-card-title">3D-модели</span></div>
+              <div class="upload-zone" onclick="notify('Загрузка 3D-модели (Three.js / model-viewer)')"><div class="upload-icon">🧊</div><div class="upload-text">Загрузить 3D-модель</div><div class="upload-types">.GLB, .GLTF, .OBJ</div></div>
+            </div>
+          </div>
+          <div class="admin-card" style="margin-top:1rem;">
+            <div class="admin-card-header"><span class="admin-card-title">Создать новый урок</span></div>
+            <div style="padding:1.25rem;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="form-group"><label class="form-label">Предмет</label><select class="form-select"><option>Математика</option><option>Физика</option><option>История Казахстана</option><option>Қазақ тілі</option><option>Биология</option><option>Химия</option></select></div>
+              <div class="form-group"><label class="form-label">Класс</label><select class="form-select"><option>1</option><option>5</option><option>10</option><option selected>11</option></select></div>
+              <div class="form-group" style="grid-column:1/-1;"><label class="form-label">Название урока</label><input class="form-input" placeholder="Например: Понятие производной функции"></div>
+              <div class="form-group" style="grid-column:1/-1;"><label class="form-label">Раздел ГОСО РК</label><input class="form-input" placeholder="Например: §4.1.2 Дифференциальное исчисление"></div>
+            </div>
+            <div style="padding:0 1.25rem 1.25rem;display:flex;gap:8px;justify-content:flex-end;">
+              <button class="btn-sm btn-outline" style="border:1px solid var(--border);">Черновик</button>
+              <button class="btn-sm btn-primary" onclick="notify('Урок успешно опубликован!')">Опубликовать</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GOSO -->
+        <div class="admin-tab-content" id="tab-goso">
+          <div class="admin-page-title">Соответствие Приказу №70</div>
+          <div class="admin-page-sub">Техническое оснащение кабинетов · Министерство образования РК</div>
+          <div class="progress-overview">
+            <div style="font-size:13px;color:var(--navy);min-width:120px;">Общее соответствие</div>
+            <div class="prog-bar-wrap"><div class="prog-bar-fill" id="goso-progress-bar" style="width:73%"></div></div>
+            <div style="font-size:14px;font-weight:500;color:var(--navy);min-width:40px;" id="goso-percent">73%</div>
+          </div>
+          <div class="admin-card"><div id="goso-checklist"></div></div>
+        </div>
+
+        <!-- SCHEMA -->
+        <div class="admin-tab-content" id="tab-schema">
+          <div class="admin-page-title">Схема базы данных</div>
+          <div class="admin-page-sub">JSON-схема для управления пользователями, курсами и правами доступа</div>
+          <div class="admin-card" style="margin-top:1rem;">
+            <div class="admin-card-header"><span class="admin-card-title">Структура данных платформы</span></div>
+            <pre class="schema-box">{
+  <span class="schema-key">"users"</span>: [{
+    <span class="schema-key">"id"</span>: <span class="schema-type">string</span>,        <span class="schema-comment">// UUID v4</span>
+    <span class="schema-key">"name"</span>: <span class="schema-type">string</span>,
+    <span class="schema-key">"email"</span>: <span class="schema-type">string</span>,
+    <span class="schema-key">"password_hash"</span>: <span class="schema-type">string</span>,  <span class="schema-comment">// bcrypt</span>
+    <span class="schema-key">"role"</span>: <span class="schema-type">"admin" | "teacher" | "student"</span>,
+    <span class="schema-key">"grade"</span>: <span class="schema-type">number | null</span>,  <span class="schema-comment">// 1-11, null для admin/teacher</span>
+    <span class="schema-key">"is_active"</span>: <span class="schema-type">boolean</span>,
+    <span class="schema-key">"course_access"</span>: <span class="schema-type">string[]</span>,  <span class="schema-comment">// массив course_id</span>
+    <span class="schema-key">"created_at"</span>: <span class="schema-type">string</span>   <span class="schema-comment">// ISO 8601</span>
+  }],
+
+  <span class="schema-key">"courses"</span>: [{
+    <span class="schema-key">"id"</span>: <span class="schema-type">string</span>,
+    <span class="schema-key">"subject"</span>: <span class="schema-type">string</span>,
+    <span class="schema-key">"title"</span>: <span class="schema-type">string</span>,
+    <span class="schema-key">"grade"</span>: <span class="schema-type">number</span>,       <span class="schema-comment">// 1-11 по ГОСО РК</span>
+    <span class="schema-key">"goso_ref"</span>: <span class="schema-type">string</span>,    <span class="schema-comment">// Раздел ГОСО РК (§x.x.x)</span>
+    <span class="schema-key">"is_published"</span>: <span class="schema-type">boolean</span>,
+    <span class="schema-key">"thumbnail_url"</span>: <span class="schema-type">string</span>,
+    <span class="schema-key">"lesson_count"</span>: <span class="schema-type">number</span>
+  }],
+
+  <span class="schema-key">"lessons"</span>: [{
+    <span class="schema-key">"id"</span>: <span class="schema-type">string</span>,
+    <span class="schema-key">"course_id"</span>: <span class="schema-type">string</span>,
+    <span class="schema-key">"title"</span>: <span class="schema-type">string</span>,
+    <span class="schema-key">"order"</span>: <span class="schema-type">number</span>,
+    <span class="schema-key">"text_content"</span>: <span class="schema-type">string</span>,    <span class="schema-comment">// HTML или Markdown</span>
+    <span class="schema-key">"image_url"</span>: <span class="schema-type">string | null</span>,
+    <span class="schema-key">"model_3d_url"</span>: <span class="schema-type">string | null</span>, <span class="schema-comment">// .glb/.gltf для Three.js</span>
+    <span class="schema-key">"goso_ref"</span>: <span class="schema-type">string</span>,
+    <span class="schema-key">"is_published"</span>: <span class="schema-type">boolean</span>
+  }],
+
+  <span class="schema-key">"access_grants"</span>: [{
+    <span class="schema-key">"user_id"</span>: <span class="schema-type">string</span>,
+    <span class="schema-key">"course_id"</span>: <span class="schema-type">string</span>,
+    <span class="schema-key">"granted_by"</span>: <span class="schema-type">string</span>,   <span class="schema-comment">// admin user_id</span>
+    <span class="schema-key">"granted_at"</span>: <span class="schema-type">string</span>
+  }],
+
+  <span class="schema-key">"goso_checklist"</span>: [{
+    <span class="schema-key">"id"</span>: <span class="schema-type">string</span>,
+    <span class="schema-key">"group"</span>: <span class="schema-type">string</span>,        <span class="schema-comment">// Категория Приказа №70</span>
+    <span class="schema-key">"label"</span>: <span class="schema-type">string</span>,
+    <span class="schema-key">"is_compliant"</span>: <span class="schema-type">boolean</span>,
+    <span class="schema-key">"updated_by"</span>: <span class="schema-type">string</span>,   <span class="schema-comment">// admin user_id</span>
+    <span class="schema-key">"updated_at"</span>: <span class="schema-type">string</span>
+  }]
+}</pre>
+          </div>
+        </div>
+
+        <!-- AI SETTINGS -->
+        <div class="admin-tab-content" id="tab-ai">
+          <div class="admin-page-title">Настройки AI-тьютора</div>
+          <div class="admin-page-sub">Подключение внешних AI-моделей через API</div>
+          <div class="admin-card" style="margin-top:1rem;">
+            <div class="admin-card-header"><span class="admin-card-title">API-конфигурация</span></div>
+            <div style="padding:1.25rem;display:flex;flex-direction:column;gap:1rem;">
+              <div class="form-group">
+                <label class="form-label">AI-провайдер</label>
+                <select class="form-select"><option>Anthropic Claude</option><option>OpenAI GPT-4</option><option>Google Gemini</option><option>Локальная модель (Ollama)</option></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">API-ключ</label>
+                <input class="form-input" type="password" placeholder="sk-ant-xxxxxxxxxxxxxxxxxxxxxxxx" value="sk-ant-••••••••••••••••••••">
+              </div>
+              <div class="form-group">
+                <label class="form-label">API Endpoint (placeholder)</label>
+                <input class="form-input" value="https://api.anthropic.com/v1/messages">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Системный промпт (роль тьютора)</label>
+                <textarea class="form-input" rows="6" style="resize:vertical;">Ты — AI-тьютор образовательной платформы Aqyl AI для школ Казахстана. Ты знаешь ГОСО РК и Приказ №70 Министерства образования. Помогай ученикам понимать материал согласно учебной программе РК. Отвечай на казахском или русском языке в зависимости от вопроса ученика. Будь терпелив, подбадривай учеников и давай примеры из жизни Казахстана.</textarea>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button class="btn-sm btn-outline" style="border:1px solid var(--border);" onclick="notify('Соединение успешно: ✓ Модель отвечает')">Проверить соединение</button>
+                <button class="btn-sm btn-primary" onclick="notify('Настройки AI сохранены')">Сохранить настройки</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- AI PANEL -->
+  <div class="ai-panel" id="ai-panel">
+    <div class="ai-header">
+      <div class="ai-avatar">✦</div>
+      <div class="ai-info">
+        <div class="ai-name">Aqyl AI Тьютор</div>
+        <div class="ai-status"><span class="ai-dot"></span>Онлайн · Знает ГОСО РК</div>
+      </div>
+      <button class="ai-close" onclick="closeAI()">✕</button>
+    </div>
+    <div class="ai-messages" id="ai-messages">
+      <div class="msg msg-ai">Сәлем! Мен — Aqyl AI тьютор. Я знаю стандарты ГОСО РК и готов помочь тебе с любой темой учебной программы. Задай свой вопрос! 📚</div>
+    </div>
+    <div class="ai-input-area">
+      <div class="ai-suggestions" id="ai-suggestions">
+        <button class="ai-suggest-btn" onclick="sendSuggest(this)">Объясни производную простыми словами</button>
+        <button class="ai-suggest-btn" onclick="sendSuggest(this)">Что такое предел функции?</button>
+        <button class="ai-suggest-btn" onclick="sendSuggest(this)">Как используется ГОСО в математике?</button>
+      </div>
+      <div class="ai-input-row">
+        <textarea class="ai-textarea" id="ai-textarea" placeholder="Задай вопрос тьютору..." rows="1" onkeydown="handleKey(event)"></textarea>
+        <button class="ai-send" onclick="sendMessage()">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="ai-toggle" onclick="toggleAI()" id="ai-toggle-btn">
+    ✦
+    <div class="ai-notif">1</div>
+  </button>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal-add-user">
+    <div class="modal">
+      <div class="modal-title">Добавить пользователя</div>
+      <div class="form-group"><label class="form-label">Полное имя</label><input class="form-input" id="new-name" placeholder="Иванов Иван Иванович"></div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="new-email" placeholder="ivan@school.kz" type="email"></div>
+      <div class="form-group"><label class="form-label">Роль</label><select class="form-select" id="new-role"><option value="student">Ученик</option><option value="teacher">Учитель</option><option value="admin">Администратор</option></select></div>
+      <div class="form-group"><label class="form-label">Класс (для учеников)</label><select class="form-select" id="new-grade"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select></div>
+      <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Отмена</button><button class="btn-confirm" onclick="addUser()">Добавить</button></div>
+    </div>
+  </div>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav">
+    <button class="mobile-nav-btn active" onclick="showPage('home');mobileNav(this)"><span>🏠</span>Главная</button>
+    <button class="mobile-nav-btn" onclick="showPage('lesson');mobileNav(this)"><span>📖</span>Урок</button>
+    <button class="mobile-nav-btn" onclick="showPage('admin');mobileNav(this)"><span>⚙</span>Админ</button>
+    <button class="mobile-nav-btn" onclick="toggleAI()"><span>✦</span>AI</button>
+  </div>
+
+</div>
+
+<script>
+const users=[
+  {id:'u1',name:'Асель Нурланова',email:'asel@school.kz',role:'admin',grade:null,active:true},
+  {id:'u2',name:'Бейбіт Сейткали',email:'beibyt@school.kz',role:'teacher',grade:null,active:true},
+  {id:'u3',name:'Айгерим Досова',email:'aigul@school.kz',role:'student',grade:11,active:true},
+  {id:'u4',name:'Даурен Жаксыбеков',email:'dauren@school.kz',role:'student',grade:11,active:true},
+  {id:'u5',name:'Сания Бекова',email:'sania@school.kz',role:'student',grade:10,active:false},
+];
+const courses=[
+  {id:'c1',title:'Алгебра и начала анализа',subject:'Математика',grade:11,lessons:24,access:true},
+  {id:'c2',title:'Квантовая физика',subject:'Физика',grade:11,lessons:18,access:true},
+  {id:'c3',title:'Казахстан в XX веке',subject:'История',grade:11,lessons:30,access:true},
+  {id:'c4',title:'Синтаксис және пунктуация',subject:'Қазақ тілі',grade:11,lessons:22,access:false},
+  {id:'c5',title:'Генетика и эволюция',subject:'Биология',grade:11,lessons:16,access:false},
+  {id:'c6',title:'Органическая химия',subject:'Химия',grade:11,lessons:20,access:true},
+];
+const gosoData=[
+  {group:'STEM и робототехника (§3.2)',items:[
+    {label:'Набор для робототехники (Lego Mindstorms или аналог)',checked:true},
+    {label:'3D-принтер в кабинете технологии',checked:false},
+    {label:'Микроконтроллеры Arduino / Raspberry Pi',checked:true},
+    {label:'STEM-конструкторы (≥20 комплектов)',checked:false},
+  ]},
+  {group:'Интерактивное оборудование (§4.1)',items:[
+    {label:'Интерактивная панель / SMART Board',checked:true},
+    {label:'Документ-камера в каждом кабинете',checked:false},
+    {label:'Проектор с разрешением ≥1080p',checked:true},
+    {label:'Система видеоконференцсвязи',checked:true},
+  ]},
+  {group:'Цифровая инфраструктура (§5.3)',items:[
+    {label:'Wi-Fi покрытие 100% помещений',checked:true},
+    {label:'Компьютерный класс (≥20 ПК)',checked:true},
+    {label:'Цифровая образовательная платформа',checked:true},
+    {label:'Электронный журнал / дневник',checked:false},
+  ]},
+];
+
+function showPage(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach((t,i)=>t.classList.toggle('active',['home','lesson','admin'][i]===page));
+}
+function mobileNav(el){document.querySelectorAll('.mobile-nav-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');}
+function filterGrade(el){document.querySelectorAll('.grade-chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');}
+function notify(msg){
+  const n=document.getElementById('notif');
+  document.getElementById('notif-text').textContent=msg;
+  n.classList.add('show');
+  setTimeout(()=>n.classList.remove('show'),2800);
+}
+let aiOpen=false;
+function toggleAI(){aiOpen=!aiOpen;document.getElementById('ai-panel').classList.toggle('open',aiOpen);document.querySelector('.ai-notif').style.display=aiOpen?'none':'flex';}
+function openAI(msg){aiOpen=true;document.getElementById('ai-panel').classList.add('open');document.querySelector('.ai-notif').style.display='none';if(msg)setTimeout(()=>addUserMsg(msg),200);}
+function closeAI(){aiOpen=false;document.getElementById('ai-panel').classList.remove('open');}
+function addUserMsg(text){
+  const msgs=document.getElementById('ai-messages');
+  const d=document.createElement('div');d.className='msg msg-user';d.textContent=text;msgs.appendChild(d);
+  document.getElementById('ai-suggestions').style.display='none';
+  const t=document.createElement('div');t.className='msg msg-ai msg-typing';
+  t.innerHTML='<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+  msgs.appendChild(t);msgs.scrollTop=msgs.scrollHeight;
+  setTimeout(()=>{
+    t.remove();
+    const r=document.createElement('div');r.className='msg msg-ai';r.textContent=getAIResponse(text);
+    msgs.appendChild(r);msgs.scrollTop=msgs.scrollHeight;
+  },1400);
+}
+function getAIResponse(q){
+  const lq=q.toLowerCase();
+  if(lq.includes('производн'))return'Производная показывает скорость изменения функции в точке. Геометрически — это тангенс угла наклона касательной к графику. По ГОСО РК §4.1.2 (11 класс) это изучается в теме «Дифференциальное исчисление». Хочешь разобрать конкретный пример? 📐';
+  if(lq.includes('предел'))return'Предел функции — значение, к которому стремится функция при приближении аргумента к точке. По программе 11 класса ГОСО РК это тема §4.1.1. Объяснить на примере? 🔢';
+  if(lq.includes('госо'))return'ГОСО РК определяет обязательный минимум знаний для каждого класса. Я всегда ориентируюсь на актуальный стандарт и указываю раздел ГОСО в каждом уроке. Какой предмет тебя интересует?';
+  if(lq.includes('интеграл'))return'Интеграл — операция, обратная дифференцированию. По ГОСО §4.2 (11 класс): определённый интеграл вычисляет площадь под кривой. Хочешь рассмотреть формулу Ньютона–Лейбница? ∫';
+  return'Отличный вопрос! По программе ГОСО РК уточни класс и предмет — дам развёрнутый ответ с примерами из учебной программы Казахстана. Я здесь, чтобы помочь! 🎓';
+}
+function sendMessage(){const ta=document.getElementById('ai-textarea');const text=ta.value.trim();if(!text)return;addUserMsg(text);ta.value='';}
+function sendSuggest(btn){addUserMsg(btn.textContent);}
+function handleKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}}
+function switchAdminTab(tab,el){
+  document.querySelectorAll('.admin-tab-content').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  document.querySelectorAll('.admin-menu-item').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+}
+function openAddUser(){document.getElementById('modal-add-user').classList.add('open');}
+function closeModal(){document.querySelectorAll('.modal-overlay').forEach(m=>m.classList.remove('open'));}
+function addUser(){
+  const name=document.getElementById('new-name').value||'Новый пользователь';
+  const email=document.getElementById('new-email').value||'user@school.kz';
+  const role=document.getElementById('new-role').value;
+  const grade=document.getElementById('new-grade').value;
+  users.push({id:'u'+Date.now(),name,email,role,grade:grade?+grade:null,active:true});
+  renderUsers();closeModal();notify('Пользователь '+name+' добавлен!');
+}
+function deleteUser(id){
+  const i=users.findIndex(u=>u.id===id);
+  if(i>=0){const n=users[i].name;users.splice(i,1);renderUsers();notify(n+' удалён из системы');}
+}
+function renderUsers(){
+  const tb=document.getElementById('user-table-body');
+  const roleMap={admin:{label:'Администратор',cls:'role-admin'},teacher:{label:'Учитель',cls:'role-teacher'},student:{label:'Ученик',cls:'role-student'}};
+  tb.innerHTML=users.map(u=>`<tr>
+    <td><strong>${u.name}</strong></td>
+    <td style="color:var(--text-muted)">${u.email}</td>
+    <td><span class="user-role-badge ${roleMap[u.role].cls}">${roleMap[u.role].label}</span></td>
+    <td>${u.grade?u.grade+' кл':'—'}</td>
+    <td><span style="font-size:11px;padding:2px 8px;border-radius:8px;background:${u.active?'#E8F5E9':'#FEE2E2'};color:${u.active?'var(--success)':'var(--danger)'}">${u.active?'Активен':'Неактивен'}</span></td>
+    <td><div class="user-actions"><button class="btn-sm btn-outline" style="border:1px solid var(--border);" onclick="notify('Редактирование: ${u.name}')">Изм.</button><button class="btn-sm btn-danger" onclick="deleteUser('${u.id}')">Удалить</button></div></td>
+  </tr>`).join('');
+}
+function renderCourseAccess(){
+  const tb=document.getElementById('access-table-body');
+  tb.innerHTML=courses.map(c=>`<tr>
+    <td><strong>${c.title}</strong></td>
+    <td style="color:var(--text-muted)">${c.subject}</td>
+    <td>${c.grade} кл</td><td>${c.lessons}</td>
+    <td><div class="toggle-switch ${c.access?'on':''}" onclick="toggleAccess('${c.id}',this)"></div></td>
+  </tr>`).join('');
+}
+function toggleAccess(id,el){
+  const c=courses.find(x=>x.id===id);
+  if(c){c.access=!c.access;el.classList.toggle('on',c.access);notify(c.title+': '+(c.access?'доступ открыт ✓':'доступ закрыт'));}
+}
+function renderGosoChecklist(){
+  let total=0,checked=0;
+  const container=document.getElementById('goso-checklist');
+  container.innerHTML=gosoData.map(group=>{
+    const items=group.items.map((item,idx)=>{
+      total++;if(item.checked)checked++;
+      return`<div class="checklist-item">
+        <div class="check-box ${item.checked?'checked':''}" onclick="toggleGoso('${group.group}',${idx})">${item.checked?'✓':''}</div>
+        <div class="checklist-label">${item.label}</div>
+        <span class="checklist-status ${item.checked?'status-yes':'status-no'}">${item.checked?'Есть':'Нет'}</span>
+      </div>`;
+    }).join('');
+    return`<div class="checklist-section"><div style="font-size:12px;font-weight:500;color:var(--navy);padding:10px 1.25rem 4px;">📋 ${group.group}</div>${items}</div>`;
+  }).join('');
+  const pct=Math.round(checked/total*100);
+  document.getElementById('goso-progress-bar').style.width=pct+'%';
+  document.getElementById('goso-percent').textContent=pct+'%';
+}
+function toggleGoso(groupName,idx){
+  const group=gosoData.find(g=>g.group===groupName);
+  if(group){group.items[idx].checked=!group.items[idx].checked;renderGosoChecklist();}
+}
+function renderDashboard(){
+  const log=document.getElementById('activity-log');
+  const events=[
+    {icon:'📚',text:'Айгерим завершила урок «Производная»',time:'5 мин назад'},
+    {icon:'👤',text:'Добавлен пользователь Даурен Жаксыбеков',time:'2 ч назад'},
+    {icon:'🔓',text:'Открыт курс «Химия» для 11 класса',time:'3 ч назад'},
+    {icon:'⬆',text:'Загружена 3D-модель молекулы ДНК',time:'Вчера'},
+    {icon:'✓',text:'Обновлен чек-лист Приказа №70',time:'Вчера'},
+  ];
+  log.innerHTML=events.map(e=>`<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 1.25rem;border-bottom:1px solid rgba(226,213,195,0.4);">
+    <span style="font-size:14px;">${e.icon}</span>
+    <div><div style="font-size:12px;color:var(--navy);">${e.text}</div><div style="font-size:10px;color:var(--text-muted);">${e.time}</div></div>
+  </div>`).join('');
+  const ga=document.getElementById('grade-activity');
+  [{g:'11 кл',pct:82},{g:'10 кл',pct:68},{g:'9 кл',pct:45},{g:'8 кл',pct:31},{g:'7 кл',pct:55}].forEach(x=>{
+    ga.innerHTML+=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+      <div style="min-width:40px;font-size:12px;color:var(--text-muted);">${x.g}</div>
+      <div style="flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden;"><div style="width:${x.pct}%;height:100%;background:var(--accent);border-radius:3px;"></div></div>
+      <div style="min-width:30px;font-size:12px;color:var(--navy);text-align:right;">${x.pct}%</div>
+    </div>`;
+  });
+}
+renderUsers();renderCourseAccess();renderGosoChecklist();renderDashboard();
+</script>
+</body>
+</html>
